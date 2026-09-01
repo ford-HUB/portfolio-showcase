@@ -14,8 +14,9 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
         <div
           className={cn(
-            "relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br ring-1 ring-border/70",
-            project.accent,
+            "relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl",
+            !project.image &&
+              cn("bg-linear-to-br ring-1 ring-border/70", project.accent),
           )}
         >
           {project.image ? (
@@ -24,7 +25,7 @@ export function ProjectCard({ project }: { project: Project }) {
               alt=""
               fill
               sizes="56px"
-              className="object-cover"
+              className="object-contain p-2.5"
             />
           ) : (
             <Icon className="size-6 text-foreground/40" />

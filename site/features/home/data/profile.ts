@@ -1,7 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
-import { Mail, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 
-import { GithubIcon } from "@/components/common/brand-icons";
+import { GithubIcon, LinkedinIcon } from "@/components/common/brand-icons";
 
 export type SocialLink = {
   label: string;
@@ -38,6 +38,9 @@ export const profile = {
   phone: "+63 991 901 1093",
   github: "github.com/ford-HUB",
   githubUrl: "https://github.com/ford-HUB",
+  linkedin: "linkedin.com/in/cris-dyford-c-bonghanoy",
+  linkedinUrl:
+    "https://www.linkedin.com/in/cris-dyford-c-bonghanoy-4330a62a0",
 } as const;
 
 // Opens Gmail's compose window directly instead of handing off to the OS
@@ -57,10 +60,10 @@ export const socials: SocialLink[] = [
     icon: GithubIcon,
   },
   {
-    label: "Email",
-    value: profile.email,
-    href: emailHref,
-    icon: Mail,
+    label: "LinkedIn",
+    value: profile.linkedin,
+    href: profile.linkedinUrl,
+    icon: LinkedinIcon,
   },
   {
     label: "WhatsApp",

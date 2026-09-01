@@ -1,10 +1,16 @@
+import type { StaticImageData } from "next/image";
 import type { ComponentType, SVGProps } from "react";
 import {
-  Boxes,
+  BriefcaseBusiness,
   CreditCard,
   HeartHandshake,
-  LayoutTemplate,
+  Map,
 } from "lucide-react";
+
+import uclmCaresLogo from "@/assets/uclmcares-logo.png";
+import potchiLogo from "@/assets/potchi-logo.png";
+import taraBisitaLogo from "@/assets/tara-bisita-logo.png";
+import uispLogo from "@/assets/uisp-logo.png";
 
 export type ProjectLink = {
   label: string;
@@ -25,7 +31,7 @@ export type Project = {
   period: string;
   accolades: ProjectAccolade[];
   stack: string[];
-  image: string | null;
+  image: string | StaticImageData | null;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   accent: string;
   href: string | null;
@@ -55,14 +61,14 @@ export const projects: Project[] = [
       "Gemini API",
       "PayMongo",
     ],
-    image: null,
+    image: uclmCaresLogo,
     icon: HeartHandshake,
     accent: "from-emerald-500/20 to-emerald-500/5",
-    href: "https://github.com/ford-HUB",
+    href: "https://uclmcares.online/",
     links: [
       {
         label: "View project",
-        href: "https://github.com/ford-HUB",
+        href: "https://uclmcares.online/",
         variant: "primary",
       },
       {
@@ -93,64 +99,95 @@ export const projects: Project[] = [
       "PayMaya API",
       "UISP API",
     ],
-    image: null,
+    image: uispLogo,
     icon: CreditCard,
     accent: "from-sky-500/20 to-sky-500/5",
     href: "https://github.com/ford-HUB",
     links: [
       {
-        label: "View project",
+        label: "Source",
         href: "https://github.com/ford-HUB",
+        variant: "primary",
+      },
+    ],
+    note: "Backend microservice — API only, no public UI",
+  },
+  {
+    slug: "tara-bisita",
+    name: "TaraBisita Cebu",
+    tagline: "Tourism marketplace for Cebu businesses and travellers",
+    description:
+      "A full-stack platform for discovering the beaches, heritage and flavours of Cebu — role-based dashboards for tourism businesses, bookings, cart and checkout, real-time messaging, subscriptions and analytics.",
+    period: "May 2026",
+    accolades: [
+      { label: "Live", featured: true },
+      { label: "PWA" },
+      { label: "Role-based dashboards" },
+    ],
+    stack: [
+      "React",
+      "Vite",
+      "Zustand",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Socket.IO",
+      "Xendit",
+      "Cloudinary",
+    ],
+    image: taraBisitaLogo,
+    icon: Map,
+    accent: "from-orange-500/20 to-orange-500/5",
+    href: "https://tara-bisita-web.vercel.app/",
+    links: [
+      {
+        label: "View project",
+        href: "https://tara-bisita-web.vercel.app/",
         variant: "primary",
       },
       {
         label: "Source",
-        href: "https://github.com/ford-HUB",
+        href: "https://github.com/ford-HUB/tarabisita-cebu-pwa",
         variant: "secondary",
       },
     ],
   },
   {
-    slug: "npax-erp",
-    name: "ERP / CRM desktop suite",
-    tagline: "Inventory, purchasing and warehouse modules",
+    slug: "potchi",
+    name: "Potchi",
+    tagline: "A kinder job-application tracker",
     description:
-      "Ongoing feature work and maintenance on a long-lived C# WinForms ERP/CRM used daily by operations staff — query tuning, stored procedures and the SSRS reports the business runs on.",
-    period: "Jun 2026 — Present",
-    accolades: [
-      { label: "Current role", featured: true },
-      { label: "Legacy modernization" },
-      { label: "SQL Server · SSRS" },
-    ],
-    stack: ["C#", ".NET WinForms", "MS SQL Server", "SSRS/RDL", "ADO.NET"],
-    image: null,
-    icon: Boxes,
-    accent: "from-amber-500/20 to-amber-500/5",
-    href: null,
-    links: [],
-    note: "Internal client system — no public link",
-  },
-  {
-    slug: "portfolio",
-    name: "This portfolio",
-    tagline: "A quiet, content-first résumé site",
-    description:
-      "Deliberately plain and single-column — no hero video, no parallax. Typography and spacing carry it, every section is local data, and semantic tokens mean dark mode is one switch away.",
-    period: "Aug 2026",
+      "Replaces the job-hunt spreadsheet with a Kanban board — applications move from applied to interview to offer, follow-up reminders nudge you on time, and response-rate stats show what is actually working.",
+    period: "Jul 2026 — Aug 2026",
     accolades: [
       { label: "Live", featured: true },
-      { label: "Next.js 16 App Router" },
+      { label: "Next.js 16 + NestJS 11" },
+      { label: "Google OAuth" },
     ],
-    stack: ["Next.js", "TypeScript", "Tailwind v4", "shadcn/ui", "Base UI"],
-    image: null,
-    icon: LayoutTemplate,
-    accent: "from-violet-500/20 to-violet-500/5",
-    href: "https://github.com/ford-HUB",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Redis",
+      "Tailwind v4",
+      "Docker",
+    ],
+    image: potchiLogo,
+    icon: BriefcaseBusiness,
+    accent: "from-rose-500/20 to-rose-500/5",
+    href: "https://potchi-job-assistant.vercel.app/",
     links: [
       {
-        label: "Source",
-        href: "https://github.com/ford-HUB",
+        label: "View project",
+        href: "https://potchi-job-assistant.vercel.app/",
         variant: "primary",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/ford-HUB/potchi-job-assistant",
+        variant: "secondary",
       },
     ],
   },
