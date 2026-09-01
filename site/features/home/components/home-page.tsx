@@ -22,7 +22,7 @@ export function HomePage() {
         </div>
       </main>
       <footer className="mx-auto w-full max-w-3xl px-6 pb-8 text-[11px] text-muted-foreground">
-        © 2026 Cris Dyford C. Bonghanoy · Built with Next.js and shadcn/ui
+        © 2026 Cris Dyford C. Bonghanoy · Let’s connect and build something impactful.
       </footer>
     </div>
   );
