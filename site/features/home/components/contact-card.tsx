@@ -18,7 +18,7 @@ export function ContactCard() {
             {profile.phone} · {profile.location}
           </p>
         </div>
-        <Button size="sm" render={<a href={emailHref} target="_blank" rel="noopener noreferrer" />}>
+        <Button size="sm" nativeButton={false} render={<a href={emailHref} target="_blank" rel="noopener noreferrer" />}>
           <Mail />
           {profile.email}
         </Button>

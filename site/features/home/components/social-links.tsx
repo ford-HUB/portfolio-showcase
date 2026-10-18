@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
@@ -15,23 +15,21 @@ export function SocialLinks() {
           <Tooltip key={social.label}>
             <TooltipTrigger
               render={
-                <Button
-                  size="icon-sm"
-                  variant="ghost"
-                  className="text-muted-foreground hover:text-foreground"
-                  render={
-                    <a
-                      href={social.href}
-                      target={social.href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer noopener"
-                      aria-label={`${social.label}: ${social.value}`}
-                    />
-                  }
-                >
-                  <social.icon />
-                </Button>
+                <a
+                  href={social.href}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer noopener"
+                  aria-label={`${social.label}: ${social.value}`}
+                  className={buttonVariants({
+                    size: "icon-sm",
+                    variant: "ghost",
+                    className: "text-muted-foreground hover:text-foreground",
+                  })}
+                />
               }
-            />
+            >
+              <social.icon />
+            </TooltipTrigger>
             <TooltipContent className="text-[11px]">
               {social.value}
             </TooltipContent>

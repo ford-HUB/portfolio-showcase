@@ -2,12 +2,14 @@ import type { StaticImageData } from "next/image";
 import type { ComponentType, SVGProps } from "react";
 import {
   BriefcaseBusiness,
+  CalendarSync,
   CreditCard,
   HeartHandshake,
   Map,
 } from "lucide-react";
 
 import uclmCaresLogo from "@/assets/uclmcares-logo.png";
+import nxLogSyncLogo from "@/assets/nxlogsync-logo.png";
 import potchiLogo from "@/assets/potchi-logo.png";
 import taraBisitaLogo from "@/assets/tara-bisita-logo.png";
 import uispLogo from "@/assets/uisp-logo.png";
@@ -187,6 +189,46 @@ export const projects: Project[] = [
       {
         label: "Source",
         href: "https://github.com/ford-HUB/potchi-job-assistant",
+        variant: "secondary",
+      },
+    ],
+  },
+  {
+    slug: "nxlogsync",
+    name: "NXLogSync",
+    tagline: "Desktop work-hours logger that syncs to the company timesheet",
+    description:
+      "An Electron app for logging the workday — entries, a calendar and an activity heatmap — that a NestJS + Puppeteer service syncs into the company's timesheet portal on a schedule, with auto-endorse, reminder emails, monthly PDF/Excel reports and the yearly maintenance workbook. Ships as a Windows installer that auto-updates from GitHub Releases.",
+    period: "Oct 2026 — Present",
+    accolades: [
+      { label: "In company use", featured: true },
+      { label: "v1.0.5" },
+      { label: "Auto-updating installer" },
+    ],
+    stack: [
+      "Electron",
+      "React",
+      "TypeScript",
+      "Zustand",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "Puppeteer",
+      "Socket.IO",
+    ],
+    image: nxLogSyncLogo,
+    icon: CalendarSync,
+    accent: "from-violet-500/20 to-violet-500/5",
+    href: "https://github.com/ford-HUB/nxlogsync/releases/latest",
+    links: [
+      {
+        label: "Download",
+        href: "https://github.com/ford-HUB/nxlogsync/releases/latest",
+        variant: "primary",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/ford-HUB/nxlogsync",
         variant: "secondary",
       },
     ],
