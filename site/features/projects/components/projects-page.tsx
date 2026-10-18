@@ -42,8 +42,8 @@ export function ProjectsPage() {
           </div>
         </div>
       </main>
-      <footer className="mx-auto w-full max-w-3xl px-6 pb-8 text-[11px] text-muted-foreground">
-        © 2026 {profile.name} · Built with Next.js and shadcn/ui
+      <footer className="mx-auto w-full max-w-3xl px-6 pb-8 text-center text-[11px] text-muted-foreground">
+        © 2026 {profile.name} · Let’s connect and build something impactful.
       </footer>
     </div>
   );

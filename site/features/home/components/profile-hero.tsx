@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FolderGit2, Mail, MapPin } from "lucide-react";
+import { FolderGit2, Mail, MapPin } from "lucide-react";
 
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { Badge } from "@/components/ui/badge";
@@ -52,22 +52,14 @@ export function ProfileHero() {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Button size="sm" render={<a href={emailHref} target="_blank" rel="noopener noreferrer" />}>
+        <Button size="sm" nativeButton={false} render={<a href={emailHref} target="_blank" rel="noopener noreferrer" />}>
           <Mail />
           Get in touch
         </Button>
         <Button
           size="sm"
           variant="outline"
-          render={<a href="#experience" />}
-          className="text-muted-foreground"
-        >
-          See experience
-          <ArrowUpRight />
-        </Button>
-        <Button
-          size="sm"
-          variant="outline"
+          nativeButton={false}
           render={<Link href="/projects" />}
           className="text-muted-foreground"
         >
