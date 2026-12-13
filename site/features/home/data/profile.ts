@@ -82,13 +82,15 @@ export const facts: { label: string; value: string }[] = [
 export const experience: ExperienceItem[] = [
   {
     role: "Software Engineer",
-    project: "ERP",
+    project: "ERP · CRM",
     org: "N-PAX Corporation",
     period: "Jun 2026 — Present",
     bullets: [
-      "Maintained and enhanced a legacy ERP/CRM/Sales desktop application, shipping inventory, purchasing and warehouse management enhancements.",
+      "Maintained and enhanced a legacy ERP/CRM/Sales desktop application for **Fuji Electric Philippines** and **Fuji Electric Malaysia**, shipping inventory, purchasing and warehouse management enhancements.",
       "Developed and optimized SQL Server queries, stored procedures and SSRS/RDL reports supporting business operations and reporting.",
       "Diagnosed and resolved production issues by debugging C# WinForms applications, database logic and user-reported defects.",
+      "Built and deployed a real-time face recognition service on InsightFace (SCRFD detection, ArcFace embeddings) with ByteTrack tracking for the company's event pass system, powering a TV mode that captures live webcam frames and checks attendees in hands-free.",
+      "Shipped a Mail Planner that schedules multi-day email and Viber campaigns to saved audience lists, with a background worker handling delivery, retries and receiver reminders.",
     ],
     stack: [
       "C#",
@@ -97,6 +99,12 @@ export const experience: ExperienceItem[] = [
       "SSMS",
       "SSRS/RDL",
       "ADO.NET",
+      ".NET Web API",
+      "Angular",
+      "Python · FastAPI",
+      "InsightFace",
+      "ONNX Runtime",
+      "SignalR",
     ],
   },
   {
@@ -152,7 +160,7 @@ export const capstone: ExperienceItem = {
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["JavaScript", "TypeScript", "PHP", "Java", "C#", "HTML/CSS"],
+    items: ["JavaScript", "TypeScript", "PHP", "Java", "C#", "Python", "HTML/CSS"],
   },
   {
     label: "Frameworks",
