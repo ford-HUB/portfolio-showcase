@@ -19,7 +19,7 @@ import {
 import type {
   PageDocument,
   PageSlug,
-} from "@/features/pages/validators/page-validator";
+} from "@/validators/page-validator";
 
 const slugify = (value: string) =>
   value

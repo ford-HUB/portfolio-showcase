@@ -1,7 +1,7 @@
 import type {
   PageDocument,
   PageItem,
-} from "@/features/pages/validators/page-validator";
+} from "@/validators/page-validator";
 
 export type HeroZone = "header" | "actions";
 

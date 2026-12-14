@@ -30,7 +30,7 @@ import uispShot from "@/assets/screenshots/uisp.jpg";
 import nxLogSyncShot from "@/assets/screenshots/nxlogsync.jpg";
 import lostAndFoundShot from "@/assets/screenshots/lost-and-found.jpg";
 import movieMoToShot from "@/assets/screenshots/moviemoto.jpg";
-import { MovieMoToIllustration } from "@/features/projects/components/project-illustrations";
+import { MovieMoToIllustration } from "@/features/projects/project-illustrations";
 
 type SvgComponent = ComponentType<SVGProps<SVGSVGElement>>;
 

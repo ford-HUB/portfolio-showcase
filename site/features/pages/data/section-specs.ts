@@ -1,4 +1,4 @@
-import type { SectionType } from "@/features/pages/validators/page-validator";
+import type { SectionType } from "@/validators/page-validator";
 
 export type FieldKind = "text" | "textarea" | "list" | "url";
 

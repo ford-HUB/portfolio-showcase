@@ -4,7 +4,7 @@ import type {
   PageDocument,
   PageItem,
   PageSection,
-} from "@/features/pages/validators/page-validator";
+} from "@/validators/page-validator";
 
 export type FieldPath =
   | { scope: "section"; sectionId: string; key: string }

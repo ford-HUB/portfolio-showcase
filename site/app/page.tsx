@@ -1,5 +1,5 @@
-import { PageRenderer } from "@/features/pages/components/page-renderer";
-import { loadPageDocument } from "@/features/pages/services/load-page-document";
+import { PageRenderer } from "@/features/pages/page-renderer";
+import { loadPageDocument } from "@/services/page-document-service";
 
 export const revalidate = 30;
 

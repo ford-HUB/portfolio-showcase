@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AdminShortcut } from "@/features/admin/components/admin-shortcut";
-import { ViewerCounter } from "@/features/viewers/components/viewer-counter";
+import { AdminShortcut } from "@/features/admin/admin-shortcut";
+import { ViewerCounter } from "@/features/viewers/viewer-counter";
 
 const geistSans = Geist({
   variable: "--font-sans",

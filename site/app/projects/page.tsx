@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-import { PageRenderer } from "@/features/pages/components/page-renderer";
-import { loadPageDocument } from "@/features/pages/services/load-page-document";
+import { PageRenderer } from "@/features/pages/page-renderer";
+import { loadPageDocument } from "@/services/page-document-service";
 
 export const metadata: Metadata = {
   title: "Projects — Cris Dyford C. Bonghanoy",
