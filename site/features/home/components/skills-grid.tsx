@@ -1,26 +1,47 @@
-import { skillGroups } from "@/features/home/data/profile";
+import { EditableText } from "@/features/pages/components/editable-text";
+import { DocumentIcon } from "@/features/pages/components/document-icon";
+import { SortableItems } from "@/features/pages/components/sortable-items";
+import { smColumns } from "@/features/pages/lib/columns";
+import { itemField, sectionField } from "@/features/pages/lib/document-ops";
+import type { PageSection } from "@/features/pages/validators/page-validator";
+import { cn } from "@/lib/utils";
 
 import { SectionHeading } from "./section-heading";
 
-export function SkillsGrid() {
+export function SkillsGrid({ section }: { section: PageSection }) {
   return (
-    <section id="skills" className="scroll-mt-16">
-      <SectionHeading title="Technical skills" />
-      <dl className="divide-y divide-border rounded-xl border border-border">
-        {skillGroups.map((group) => (
-          <div
-            key={group.label}
-            className="flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-baseline sm:gap-4"
-          >
-            <dt className="w-32 shrink-0 text-[11px] tracking-wide text-muted-foreground uppercase">
-              {group.label}
-            </dt>
-            <dd className="text-[13px] leading-6">
-              {group.items.join(" · ")}
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <section id={section.id} className="scroll-mt-16">
+      <SectionHeading>
+        <EditableText {...sectionField(section, "title")} placeholder="Title" />
+      </SectionHeading>
+      <SortableItems
+        section={section}
+        layout="grid"
+        className={cn(
+          "grid grid-cols-1 gap-x-8 gap-y-3",
+          smColumns(section.columns, 2),
+        )}
+        itemClassName="flex flex-col gap-0.5"
+        renderItem={(item) => (
+            <>
+              <div className="flex items-center gap-1.5 text-[11px] tracking-wide text-muted-foreground uppercase">
+                {item.icon ? (
+                  <DocumentIcon name={item.icon} className="size-3" aria-hidden />
+                ) : null}
+                <EditableText
+                  {...itemField(section.id, item, "label")}
+                  placeholder="Label"
+                />
+              </div>
+              <EditableText
+                as="p"
+                {...itemField(section.id, item, "items")}
+                placeholder="Separate with ·"
+                className="text-[13px] leading-6"
+              />
+            </>
+        )}
+      />
     </section>
   );
 }

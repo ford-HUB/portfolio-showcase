@@ -43,3 +43,13 @@ model AdminSession {
   @@index([expiresAt])
   @@map("admin_sessions")
 }
+
+/// The editable layout of one site page (sections, their order, columns, text and cards).
+model PageLayout {
+  slug      String   @id @db.VarChar(32)
+  /// Shape is validated by PageDocumentDto before every write.
+  document  Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("page_layouts")
+}

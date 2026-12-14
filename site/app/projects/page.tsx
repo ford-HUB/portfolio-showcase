@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-import { ProjectsPage } from "@/features/projects/components/projects-page";
+import { PageRenderer } from "@/features/pages/components/page-renderer";
+import { loadPageDocument } from "@/features/pages/services/load-page-document";
 
 export const metadata: Metadata = {
   title: "Projects — Cris Dyford C. Bonghanoy",
@@ -8,6 +9,13 @@ export const metadata: Metadata = {
     "Selected projects by Cris Dyford C. Bonghanoy — ERP modules, payment microservices and full-stack platforms.",
 };
 
-export default function Page() {
-  return <ProjectsPage />;
+export const revalidate = 30;
+
+export default async function Page() {
+  return (
+    <PageRenderer
+      slug="projects"
+      initialDocument={await loadPageDocument("projects")}
+    />
+  );
 }
