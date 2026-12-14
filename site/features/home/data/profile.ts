@@ -12,8 +12,8 @@ export type SocialLink = {
 
 export type ExperienceItem = {
   role: string;
-  project?: string;
   org: string;
+  summary: string;
   period: string;
   bullets: string[];
   stack: string[];
@@ -29,11 +29,11 @@ export const profile = {
   shortName: "Cris Dyford",
   headline: "Software Engineer",
   subheadline: "ERP systems · Backend · Full-stack",
-  location: "Basak, Lapu-Lapu City, Cebu",
+  location: "Lapu-Lapu City, Cebu",
   currentRole: "Software Engineer at N-PAX Corporation",
-  bio: "I build and maintain business systems end to end — ERP modules in C# and .NET, payment microservices in Laravel, and full-stack platforms on Node and PostgreSQL.",
+  bio: "I take products from an empty repo to running in production — interface, API, database and deployment. Web platforms, mobile apps, desktop apps and PWAs, with payments that reconcile correctly and AI services behind their own APIs.",
   secondaryBio:
-    "Most of my work site close to the data: SQL Server queries and SSRS reports on one side, REST integrations and real-time services on the other.",
+    "If you need someone who can own a system rather than just a ticket, let's talk.",
   email: "dyfordbonghanoy@gmail.com",
   phone: "+63 991 901 1093",
   github: "github.com/ford-HUB",
@@ -45,9 +45,14 @@ export const profile = {
 
 // Opens Gmail's compose window directly instead of handing off to the OS
 // default mail client (which is Outlook on most Windows machines).
-export const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-  profile.email,
-)}`;
+export function composeEmailHref(subject?: string, body?: string) {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: profile.email });
+  if (subject) params.set("su", subject);
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params}`;
+}
+
+export const emailHref = composeEmailHref();
 
 // Opens a WhatsApp chat instead of the OS dialer/SMS handler.
 export const whatsappHref = `https://wa.me/${profile.phone.replace(/\D/g, "")}`;
@@ -73,32 +78,24 @@ export const socials: SocialLink[] = [
   },
 ];
 
-export const facts: { label: string; value: string }[] = [
-  { label: "Currently", value: "ERP development at N-PAX" },
-  { label: "Focus", value: "C# / .NET · Node · Laravel" },
-  { label: "Based in", value: "Cebu, PH · GMT+8" },
-];
-
 export const experience: ExperienceItem[] = [
   {
     role: "Software Engineer",
-    project: "ERP · CRM",
     org: "N-PAX Corporation",
+    summary: "ERP/CRM for Fuji Electric, face-recognition check-in",
     period: "Jun 2026 — Present",
     bullets: [
       "Maintained and enhanced a legacy ERP/CRM/Sales desktop application for **Fuji Electric Philippines** and **Fuji Electric Malaysia**, shipping inventory, purchasing and warehouse management enhancements.",
       "Developed and optimized SQL Server queries, stored procedures and SSRS/RDL reports supporting business operations and reporting.",
       "Diagnosed and resolved production issues by debugging C# WinForms applications, database logic and user-reported defects.",
-      "Built and deployed a real-time face recognition service on InsightFace (SCRFD detection, ArcFace embeddings) with ByteTrack tracking for the company's event pass system, powering a TV mode that captures live webcam frames and checks attendees in hands-free.",
+      "Built and deployed a real-time face recognition service on InsightFace (SCRFD detection, ArcFace embeddings) with ByteTrack tracking for the N-PAX Event Pass system, powering a TV mode that captures live webcam frames and checks attendees in hands-free.",
       "Shipped a Mail Planner that schedules multi-day email and Viber campaigns to saved audience lists, with a background worker handling delivery, retries and receiver reminders.",
     ],
     stack: [
       "C#",
       ".NET WinForms",
       "MS SQL Server",
-      "SSMS",
       "SSRS/RDL",
-      "ADO.NET",
       ".NET Web API",
       "Angular",
       "Python · FastAPI",
@@ -109,8 +106,8 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: "Backend Developer Intern",
-    project: "UISP–PayMaya Payment Microservice",
     org: "CubeTech Innovations Inc.",
+    summary: "UISP–PayMaya payment microservice",
     period: "Feb 2026 — May 2026",
     bullets: [
       "Automated payment status sync for 60+ client invoices from 'Overdue' to 'Paid' via UISP REST API integration.",
@@ -129,34 +126,6 @@ export const experience: ExperienceItem[] = [
   },
 ];
 
-export const capstone: ExperienceItem = {
-  role: "Full Stack Developer",
-  project: "UCLM CARES — Community Extension Management Platform",
-  org: "Capstone Project · University of Cebu — Lapu-Lapu and Mandaue",
-  period: "Nov 2025 — Jan 2026",
-  bullets: [
-    "Developed a full-stack platform supporting 7+ user roles, 40+ REST API routes and 50+ database models.",
-    "Implemented AI-powered event matching via the Gemini API, plus real-time notifications using Socket.IO and 10+ cron jobs.",
-    "Integrated PayMongo payments with idempotent transaction handling, QR attendance, automated PDF certificates and Google/Facebook OAuth.",
-  ],
-  stack: [
-    "React",
-    "Vite",
-    "Tailwind CSS",
-    "Zustand",
-    "Node.js",
-    "Express",
-    "PostgreSQL",
-    "Socket.IO",
-    "Gemini API",
-    "PayMongo",
-    "Supabase",
-    "Cloudinary",
-    "Puppeteer",
-    "Google Maps API",
-  ],
-};
-
 export const skillGroups: SkillGroup[] = [
   {
     label: "Languages",
@@ -173,8 +142,8 @@ export const skillGroups: SkillGroup[] = [
       ".NET / WinForms",
       "Prisma",
       "Mongoose",
-      "NextJs",
-      "NestJs"
+      "Next.js",
+      "NestJS",
     ],
   },
   {
@@ -187,6 +156,7 @@ export const skillGroups: SkillGroup[] = [
       "AWS",
       "Google Cloud Platform",
       "Docker",
+      "CI/CD",
       "Linux",
       "Railway",
       "Cloudinary",
@@ -202,23 +172,6 @@ export const education = {
   period: "Jun 2022 — Jun 2026",
 };
 
-export const certifications: string[] = [
-  "Linux Fundamentals — CISCO Networking Academy",
-  "CCNA: Switching, Routing and Wireless Essentials — CISCO Networking Academy",
-  "Linux Unhatched — CISCO Networking Academy",
-  "CWD — Creative Web Design, TESDA",
-];
 
-export const awards: string[] = [
-  "Outstanding Capstone Project Award — University of Cebu Lapu-Lapu and Mandaue, College of Computer Studies (2026)",
-  "TryHackMe badges: OWASP, World Wide Web, cat linux.txt",
-];
 
-export const competencies: string[] = [
-  "Critical Thinking",
-  "Problem Solving",
-  "Adaptability",
-  "Communication",
-];
 
-export const languages: string[] = ["English", "Filipino", "Cebuano"];
