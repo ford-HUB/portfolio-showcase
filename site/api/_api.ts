@@ -1,7 +1,7 @@
 import axios from "axios";
 
-/** Unset in an environment with no API; features that need it stay hidden. */
-export const apiBaseUrl = process.env.NEXT_PUBLIC_API_URL ?? "";
+const isProduction = process.env.NEXT_ENV === 'production' as string
+export const apiBaseUrl = isProduction ? process.env.NEXT_DEVELOPMENT_ORIGIN : process.env.NEXT_PRODUCTION_ORIGIN
 
 export const api = axios.create({
   baseURL: apiBaseUrl,
