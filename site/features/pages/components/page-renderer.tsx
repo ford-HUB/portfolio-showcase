@@ -67,8 +67,8 @@ const SECTION_COMPONENTS: Record<
 };
 
 /**
- * Left-click and hold to drag. A quick click still edits text, and a press
- * inside a focused text field, a toolbar or a dialog never starts a drag.
+ * Press and move to drag; a click without movement still edits text. A press
+ * inside a focused text field (to select text), a toolbar or a dialog never drags.
  */
 class HoldPointerSensor extends PointerSensor {
   static activators = [
@@ -150,12 +150,17 @@ export function PageRenderer({
 
   const sensors = useSensors(
     useSensor(HoldPointerSensor, {
-      activationConstraint: { delay: 220, tolerance: 6 },
+      activationConstraint: { distance: 6 },
     }),
     useSensor(FocusedKeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
     }),
   );
+
+  const onDragStart = useCallback(() => {
+    const focused = window.document.activeElement;
+    if (focused instanceof HTMLElement && focused.isContentEditable) focused.blur();
+  }, []);
 
   const onDragEnd = useCallback(
     ({ active, over }: DragEndEvent) => {
@@ -218,6 +223,7 @@ export function PageRenderer({
             <DndContext
               sensors={sensors}
               collisionDetection={sameKindCollision}
+              onDragStart={onDragStart}
               onDragEnd={onDragEnd}
             >
               <SortableContext

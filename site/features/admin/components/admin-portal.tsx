@@ -38,8 +38,8 @@ export function AdminPortal({ onNavigate }: { onNavigate: () => void }) {
         ))}
       </div>
       <p className="text-[11px] text-muted-foreground">
-        Click any text to edit it. Hold the left mouse button on a card, section
-        or button to drag it.
+        Click any text to edit it. Press and drag a card, section
+        or button to move it.
       </p>
       <div className="flex items-center justify-between border-t border-border pt-2.5 text-[11px] text-muted-foreground">
         <span>
