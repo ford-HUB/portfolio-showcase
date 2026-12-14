@@ -190,9 +190,10 @@ export const sectionSpecs: Record<SectionType, SectionSpec> = {
     media: { image: true, logo: true, accent: true, links: true },
   },
   "earlier-work": {
-    label: "Earlier work",
-    itemNoun: "entry",
-    layout: "list",
+    label: "Freelance",
+    itemNoun: "project",
+    layout: "grid",
+    defaultColumns: 3,
     itemFields: [
       { key: "name", label: "Name", kind: "text", required: true },
       { key: "type", label: "Type", kind: "text", required: true },
@@ -206,6 +207,6 @@ export const sectionSpecs: Record<SectionType, SectionSpec> = {
         placeholder: "Freelance",
       },
     ],
-    media: noMedia,
+    media: { image: true, logo: true, accent: true, links: false },
   },
 };

@@ -10,9 +10,9 @@ import {
 } from "@/components/ui/tooltip";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { EditableText } from "@/features/pages/components/editable-text";
-import { DocumentIcon } from "@/features/pages/components/document-icon";
 import { useEditor } from "@/features/pages/components/editor-context";
 import { SortableItems } from "@/features/pages/components/sortable-items";
+import { smColumns } from "@/features/pages/lib/columns";
 import {
   itemField,
   sectionField,
@@ -23,44 +23,59 @@ import type {
   PageSection,
 } from "@/features/pages/validators/page-validator";
 import { sourceLockedMessage } from "@/features/projects/data/projects";
+import { cn } from "@/lib/utils";
 
 import { requestHref } from "./project-links";
+import { ProjectThumb } from "./project-thumb";
 
-const rowClass =
-  "group flex items-baseline gap-3 px-4 py-2.5 text-[13px] transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50";
+const cardClass =
+  "group flex flex-col gap-2 rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50";
 
-function RowContent({ sectionId, item }: { sectionId: string; item: PageItem }) {
+function CardContent({ sectionId, item }: { sectionId: string; item: PageItem }) {
   const field = (key: string) => itemField(sectionId, item, key);
   const origin = textOf(item.fields.origin);
   const { editing } = useEditor();
   return (
     <>
-      {item.icon ? (
-        <DocumentIcon
-          name={item.icon}
-          className="size-3.5 shrink-0 self-center text-muted-foreground"
-          aria-hidden
+      <ProjectThumb
+        item={item}
+        sizes="(min-width: 640px) 240px, 50vw"
+        className="transition-shadow group-hover:shadow-md"
+      />
+      <div className="flex min-w-0 flex-col gap-0.5">
+        <EditableText
+          {...field("type")}
+          placeholder="Type"
+          className="font-mono text-[10px] tracking-wide text-muted-foreground uppercase"
         />
-      ) : null}
-      <EditableText {...field("name")} placeholder="Name" className="shrink-0 font-medium" />
-      <span className="min-w-0 flex-1 truncate text-muted-foreground">
-        <EditableText {...field("type")} placeholder="Type" /> ·{" "}
-        <EditableText {...field("summary")} placeholder="Summary" />
-      </span>
-      <span className="hidden shrink-0 font-mono text-[11px] text-muted-foreground sm:inline">
-        {origin || editing ? (
-          <>
-            <EditableText {...field("origin")} placeholder="Origin" />
-            {" · "}
-          </>
-        ) : null}
-        <EditableText {...field("stack")} placeholder="Stack" />
-      </span>
-      <Lock className="size-3 shrink-0 self-center text-muted-foreground transition-colors group-hover:text-foreground" />
+        <EditableText
+          {...field("name")}
+          placeholder="Name"
+          className="text-[13px] leading-5 font-medium"
+        />
+        <EditableText
+          {...field("summary")}
+          placeholder="Summary"
+          className="text-[12px] leading-5 text-muted-foreground"
+        />
+        <span className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
+          <span className="min-w-0 flex-1 truncate">
+            {origin || editing ? (
+              <>
+                <EditableText {...field("origin")} placeholder="Origin" />
+                {" · "}
+              </>
+            ) : null}
+            <EditableText {...field("stack")} placeholder="Stack" />
+          </span>
+          <Lock className="size-3 shrink-0 transition-colors group-hover:text-foreground" />
+        </span>
+      </div>
     </>
   );
 }
 
+/** Smaller past work (freelance) as preview cards; source requests go by email. */
 export function EarlierWork({ section }: { section: PageSection }) {
   const { editing } = useEditor();
   return (
@@ -71,13 +86,15 @@ export function EarlierWork({ section }: { section: PageSection }) {
       <TooltipProvider>
         <SortableItems
           section={section}
-          as="ul"
-          itemAs="li"
-          className="divide-y divide-border rounded-xl border border-border"
+          layout="grid"
+          className={cn(
+            "grid grid-cols-2 gap-x-4 gap-y-6",
+            smColumns(section.columns, 3),
+          )}
           renderItem={(item) =>
             editing ? (
-              <div className={rowClass}>
-                <RowContent sectionId={section.id} item={item} />
+              <div className={cardClass}>
+                <CardContent sectionId={section.id} item={item} />
               </div>
             ) : (
               <Tooltip>
@@ -87,11 +104,11 @@ export function EarlierWork({ section }: { section: PageSection }) {
                       href={requestHref("Source code", textOf(item.fields.name))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={rowClass}
+                      className={cardClass}
                     />
                   }
                 >
-                  <RowContent sectionId={section.id} item={item} />
+                  <CardContent sectionId={section.id} item={item} />
                 </TooltipTrigger>
                 <TooltipContent className="text-[11px]">
                   {sourceLockedMessage}

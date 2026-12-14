@@ -167,17 +167,21 @@ export const projectsDocument: PageDocument = {
     {
       id: "earlier-work",
       type: "earlier-work",
-      fields: { title: "Earlier work" },
-      items: earlierProjects.map((item) => ({
-        id: slugify(item.name),
-        fields: {
-          name: item.name,
-          type: item.type,
-          summary: item.summary,
-          stack: item.stack,
-          origin: item.origin ?? "",
-        },
-      })),
+      columns: 3,
+      fields: { title: "Freelance" },
+      items: earlierProjects
+        .filter((item) => item.origin === "Freelance")
+        .map((item) => ({
+          id: slugify(item.name),
+          ...media(item),
+          fields: {
+            name: item.name,
+            type: item.type,
+            summary: item.summary,
+            stack: item.stack,
+            origin: item.origin ?? "",
+          },
+        })),
     },
   ],
   footer: {
