@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AdminShortcut } from "@/features/admin/components/admin-shortcut";
 import { ViewerCounter } from "@/features/viewers/components/viewer-counter";
 
 const geistSans = Geist({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <ViewerCounter />
+        <AdminShortcut />
       </body>
     </html>
   );
