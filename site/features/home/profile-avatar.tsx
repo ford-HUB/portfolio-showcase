@@ -6,15 +6,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import formalProfile from "@/assets/formal.jpg";
 import { cn } from "@/lib/utils";
 
-/** Logical size of the avatar box in CSS pixels. */
+/** Avatar box, CSS px. */
 const BOX = 112;
-/** Sampling step: one cell per STEP x STEP block of the source image. */
+/** Halftone cell size, px. */
 const STEP = 4;
-/** Seconds the transition takes in each direction. */
+/** Seconds per direction. */
 const DURATION = 1.6;
-/** Fraction of the timeline the wave crest takes to cross the portrait. */
+/** Wave crest share of timeline. */
 const STAGGER = 0.55;
-/** Unit vector of the sweep: from the top-right edge down to the left. */
+/** Sweep direction unit vector. */
 const WAVE_X = Math.SQRT1_2;
 const WAVE_Y = Math.SQRT1_2;
 
@@ -24,7 +24,7 @@ type Particle = {
   dx: number;
   dy: number;
   delay: number;
-  /** 0 = black, 1 = white. Drives the resting halftone cell size. */
+  /** 0 black, 1 white. */
   lum: number;
   color: string;
 };
@@ -32,7 +32,6 @@ type Particle = {
 const easeInOut = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-/** Cover-fit a source image into a square box, like object-fit: cover. */
 function drawCover(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -46,7 +45,7 @@ function drawCover(
   ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
 }
 
-/** Null when the image can't be read back (a cross-origin photo served without CORS). */
+/** Null if canvas is tainted. */
 function buildParticles(img: HTMLImageElement): Particle[] | null {
   const sampler = document.createElement("canvas");
   sampler.width = BOX;
@@ -65,8 +64,7 @@ function buildParticles(img: HTMLImageElement): Particle[] | null {
 
   for (let y = 0; y < BOX; y += STEP) {
     for (let x = 0; x < BOX; x += STEP) {
-      // Average the whole cell so the halftone grid reads smoothly instead
-      // of picking up single-pixel noise.
+      // Average cell to reduce noise.
       let r = 0;
       let g = 0;
       let b = 0;
@@ -88,12 +86,10 @@ function buildParticles(img: HTMLImageElement): Particle[] | null {
       g = Math.round(g / count);
       b = Math.round(b / count);
 
-      // Position along the sweep: 0 at the top-right corner, 1 at the
-      // bottom-left one, so the crest enters top-right and rolls out left.
+      // 0 top-right, 1 bottom-left.
       const cx = x + STEP / 2;
       const cy = y + STEP / 2;
       const axis = (BOX - cx + cy) / (2 * BOX);
-      // Cells ride the crest along the sweep, with a little sideways sway.
       const sway = (Math.random() - 0.5) * 4;
       const drift = 6 + Math.random() * 7;
 
@@ -112,7 +108,7 @@ function buildParticles(img: HTMLImageElement): Particle[] | null {
   return particles;
 }
 
-/** `src` is an uploaded photo's URL; without it the shipped portrait is shown. */
+/** Uploaded photo URL, else default. */
 export function ProfileAvatar({
   src,
   className,
@@ -151,12 +147,10 @@ export function ProfileAvatar({
       const local = (progress - p.delay) / span;
       const t = local <= 0 ? 0 : local >= 1 ? 1 : easeInOut(local);
 
-      // Solid in the shadows, a small dot in the highlights — the halftone
-      // lattice at rest, filling out to a complete tile once revealed.
+      // Halftone dot grows when revealed.
       const dot = 0.4 + 0.6 * (1 - p.lum);
       const size = STEP * (dot + (1 - dot) * t);
       const inset = (STEP - size) / 2;
-      // Cells drift out and back, so both ends of the transition sit tidy.
       const bloom = Math.sin(Math.PI * t);
 
       ctx.fillStyle = `rgba(${p.color},${1 - 0.15 * bloom})`;
@@ -208,8 +202,7 @@ export function ProfileAvatar({
     [render],
   );
 
-  // Sampled from the <img> the browser already downloaded, so the effect
-  // costs no extra network request.
+  // Reuses the loaded <img>.
   const sample = useCallback(() => {
     const img = imageRef.current;
     if (!img?.complete || img.naturalWidth === 0) return;
@@ -254,7 +247,6 @@ export function ProfileAvatar({
         className,
       )}
     >
-      {/* The real photo sits underneath and takes over once the cells settle. */}
       <Image
         {...(src
           ? { src, unoptimized: true, crossOrigin: "anonymous" as const }

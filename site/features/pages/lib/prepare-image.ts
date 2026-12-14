@@ -1,6 +1,6 @@
 export type PreparedImage = { contentType: string; data: string };
 
-/** Longest side of an uploaded photo, so uploads stay small and load fast. */
+/** Max side, keeps uploads small. */
 const SIZE = 512;
 
 const encode = (canvas: HTMLCanvasElement, type: string) =>
@@ -14,7 +14,7 @@ const toBase64 = (blob: Blob) =>
     reader.readAsDataURL(blob);
   });
 
-/** Center-crops to a square and re-encodes, which also strips any EXIF data. */
+/** Square crop; strips EXIF. */
 export async function prepareSquareImage(file: File): Promise<PreparedImage> {
   const bitmap = await createImageBitmap(file);
   try {
@@ -36,7 +36,7 @@ export async function prepareSquareImage(file: File): Promise<PreparedImage> {
       size,
       size,
     );
-    // Browsers that can't encode WebP hand back a PNG; JPEG keeps those small.
+    // No WebP encoder: use JPEG.
     let blob = await encode(canvas, "image/webp");
     if (blob?.type !== "image/webp") blob = await encode(canvas, "image/jpeg");
     if (!blob) throw new Error("encode failed");

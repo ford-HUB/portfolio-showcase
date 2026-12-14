@@ -45,7 +45,7 @@ export function GalleryTile({
     </>
   );
 
-  // A real link can't hold editable text or be dragged cleanly.
+  // Links can't hold editable text.
   if (editing) return <div className="group flex flex-col gap-2">{body}</div>;
 
   return (

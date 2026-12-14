@@ -132,13 +132,11 @@ export const textOf = (value: FieldValue | undefined): string =>
 export const listOf = (value: FieldValue | undefined): string[] =>
   Array.isArray(value) ? value : value ? [value] : [];
 
-/** Props for an EditableText bound to a section field. */
 export const sectionField = (section: PageSection, key: string) => ({
   path: { scope: "section", sectionId: section.id, key } as FieldPath,
   value: section.fields[key],
 });
 
-/** Props for an EditableText bound to a card field. */
 export const itemField = (sectionId: string, item: PageItem, key: string) => ({
   path: { scope: "item", sectionId, itemId: item.id, key } as FieldPath,
   value: item.fields[key],

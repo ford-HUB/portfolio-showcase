@@ -11,7 +11,7 @@ import { itemDragId, useEditor, type DragData } from "./editor-context";
 
 type SortablePartsProps = {
   sectionId: string;
-  /** Parts only swap with parts of the same group. */
+  /** Swap only within group. */
   group: string;
   items: PageItem[];
   className?: string;
@@ -19,7 +19,6 @@ type SortablePartsProps = {
   renderPart: (item: PageItem) => ReactNode;
 };
 
-/** Hold-and-drag for the small pieces of a section (buttons, icons, a photo), without card chrome. */
 export function SortableParts({
   sectionId,
   group,

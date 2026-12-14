@@ -8,18 +8,17 @@ export type FieldSpec = {
   kind: FieldKind;
   required: boolean;
   placeholder?: string;
-  /** Shown under the field in the card form. */
+  /** Help text in form. */
   hint?: string;
 };
 
 export type SectionSpec = {
   label: string;
-  /** What one item is called in the UI; null when the section has no cards. */
+  /** Null when no cards. */
   itemNoun: string | null;
   layout: "grid" | "list" | "none";
   defaultColumns?: number;
   itemFields: FieldSpec[];
-  /** Visual extras a card of this section can carry. */
   media: { image: boolean; logo: boolean; accent: boolean; links: boolean };
 };
 

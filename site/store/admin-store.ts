@@ -10,12 +10,11 @@ const TOKEN_KEY = "portfolio-admin-session";
 type AdminState = {
   token: string | null;
   expiresAt: Date | null;
-  /** False until the stored token has been checked, so the gate never flashes. */
+  /** True once token checked. */
   initialized: boolean;
   submitting: boolean;
   error: string | null;
   restore: () => Promise<void>;
-  /** Resolves true once a session is stored. */
   signIn: (passcode: string) => Promise<boolean>;
   signOut: () => Promise<void>;
   clearError: () => void;
@@ -31,7 +30,7 @@ function errorMessage(error: unknown): string {
   return "Something went wrong. Try again.";
 }
 
-/** Synchronous check for code that must not wait on the session round trip. */
+/** Sync check, no round trip. */
 export const hasStoredAdminSession = () =>
   typeof sessionStorage !== "undefined" &&
   sessionStorage.getItem(TOKEN_KEY) !== null;
@@ -54,7 +53,7 @@ export const useAdminStore = create<AdminState>((set, get) => ({
       const expiresAt = await adminService.fetchSession(token);
       set({ token, expiresAt, initialized: true });
     } catch (error) {
-      // Only a rejected token ends the session; a network blip keeps it for the next load.
+      // Only 401 ends the session.
       if (isAxiosError(error) && error.response?.status === 401) {
         sessionStorage.removeItem(TOKEN_KEY);
       }

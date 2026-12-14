@@ -33,6 +33,6 @@ export type DragData =
       kind: "item";
       sectionId: string;
       itemId: string;
-      /** Items only swap within one group; cards leave it unset. */
+      /** Swap only within group. */
       group?: string;
     };

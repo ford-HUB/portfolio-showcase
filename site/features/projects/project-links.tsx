@@ -24,7 +24,7 @@ export function requestHref(what: string, projectName: string) {
   );
 }
 
-/** A link with no href is locked: it becomes a request-access email instead. */
+/** No href means locked. */
 export function ProjectLinks({
   links,
   projectName,

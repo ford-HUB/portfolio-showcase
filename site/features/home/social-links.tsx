@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/tooltip";
 import type { SocialLink as Social } from "@/features/home/data/profile";
 
-/** One icon link; needs a TooltipProvider above it. */
+/** Needs a TooltipProvider. */
 export function SocialLink({ social }: { social: Social }) {
   return (
     <Tooltip>

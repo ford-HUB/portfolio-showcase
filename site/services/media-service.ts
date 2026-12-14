@@ -9,7 +9,7 @@ const mediaEnvelopeSchema = z.object({
   data: z.object({ id: z.uuid(), contentType: z.string() }),
 });
 
-/** Uploads an image and returns the key a page document stores for it. */
+/** Returns a media:<uuid> key. */
 export async function uploadImage(
   image: PreparedImage,
   token: string,

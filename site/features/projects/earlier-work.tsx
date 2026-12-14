@@ -75,7 +75,6 @@ function CardContent({ sectionId, item }: { sectionId: string; item: PageItem })
   );
 }
 
-/** Smaller past work (freelance) as preview cards; source requests go by email. */
 export function EarlierWork({ section }: { section: PageSection }) {
   const { editing } = useEditor();
   return (

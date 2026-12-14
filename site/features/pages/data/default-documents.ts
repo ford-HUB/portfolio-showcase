@@ -28,7 +28,7 @@ const slugify = (value: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 64) || "item";
 
-/** Drops undefined keys so the document round-trips through JSON unchanged. */
+/** Omits undefined keys. */
 const media = (entry: {
   icon: unknown;
   screenshot?: Parameters<typeof screenshotKey>[0];
@@ -45,7 +45,7 @@ const media = (entry: {
   };
 };
 
-/** The page as the code ships it; used until a layout is saved to the database. */
+/** Used until saved to DB. */
 export const homeDocument: PageDocument = {
   version: 1,
   sections: [

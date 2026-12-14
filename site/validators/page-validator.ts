@@ -17,7 +17,7 @@ export const SECTION_TYPES = [
 export type SectionType = (typeof SECTION_TYPES)[number];
 
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
-/** Mirrors the server: relative paths, anchors and http(s) only. */
+/** Mirrors server HREF_PATTERN. */
 export const HREF_PATTERN = /^(?:$|\/(?!\/)|#|https?:\/\/)/i;
 
 const text = z.string().max(5000);
@@ -62,7 +62,7 @@ export const pageLayoutEnvelopeSchema = z.object({
   data: pageLayoutSchema,
 });
 
-/** The public read: data is null until the page is first saved. */
+/** Null until first saved. */
 export const optionalPageLayoutEnvelopeSchema = z.object({
   ok: z.literal(true),
   data: pageLayoutSchema.nullable(),

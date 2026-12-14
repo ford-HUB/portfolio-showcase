@@ -9,7 +9,7 @@ import {
 
 export const PAGE_REVALIDATE_SECONDS = 30;
 
-/** Server-side read for rendering. Any failure falls back to the shipped defaults. */
+/** Falls back to defaults. */
 export async function loadPageDocument(slug: PageSlug): Promise<PageDocument> {
   if (!apiBaseUrl) return defaultDocuments[slug];
   try {

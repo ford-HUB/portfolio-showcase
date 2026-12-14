@@ -5,7 +5,7 @@ import type {
 
 export type HeroZone = "header" | "actions";
 
-/** Every movable piece of the hero, in its shipped order. Each one is a hero item. */
+/** Shipped order of hero parts. */
 export const HERO_PARTS: readonly { id: string; zone: HeroZone }[] = [
   { id: "avatar", zone: "header" },
   { id: "intro", zone: "header" },
@@ -24,10 +24,7 @@ export const heroZoneOf = (id: string): HeroZone | undefined =>
 export const defaultHeroItems = (): PageItem[] =>
   HERO_PARTS.map((part) => ({ id: part.id, fields: {} }));
 
-/**
- * Layouts saved before the hero had movable parts carry no hero items; fill in
- * whatever is missing so every part can be dragged.
- */
+/** Fills parts old layouts lack. */
 export function normalizeDocument(document: PageDocument): PageDocument {
   let changed = false;
   const sections = document.sections.map((section) => {

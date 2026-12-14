@@ -2,7 +2,6 @@
 
 import { useEditor } from "@/features/pages/editor-context";
 
-/** Pushes whatever comes after it to the far end of the row. */
 export function HeroSpacer() {
   const { editing } = useEditor();
   if (!editing) return null;

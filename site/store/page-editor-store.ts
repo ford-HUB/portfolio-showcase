@@ -22,7 +22,7 @@ import type {
 export type EditorPage = {
   draft: PageDocument;
   saved: PageDocument;
-  /** False while the page still runs on the shipped defaults. */
+  /** False while on defaults. */
   persisted: boolean;
   updatedAt: Date | null;
 };
@@ -76,7 +76,7 @@ function failure(error: unknown): EditorMessage {
   return { tone: "error", text: "Something went wrong. Try again." };
 }
 
-/** One fetch per page, however many components or effect runs ask for it. */
+/** One fetch per page. */
 const inflight = new Set<PageSlug>();
 
 const requireToken = () => {
@@ -107,7 +107,7 @@ export const useEditorStore = create<EditorState>((set, get) => {
       inflight.add(slug);
       try {
         const layout = await fetchPageLayout(slug);
-        // Never replace a draft the admin has already started.
+        // Keep a started draft.
         if (get().pages[slug]) return;
         const document = layout
           ? normalizeDocument(layout.document)
@@ -193,7 +193,7 @@ export const useEditorStore = create<EditorState>((set, get) => {
           pages: {
             ...get().pages,
             [slug]: {
-              // Keep edits made while the request was in flight.
+              // Keep in-flight edits.
               draft: current.draft === page.draft ? saved : current.draft,
               saved,
               persisted: true,

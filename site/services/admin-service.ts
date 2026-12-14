@@ -14,7 +14,6 @@ export async function signIn(passcode: string): Promise<AdminSession> {
   return adminSessionEnvelopeSchema.parse(response.data).data;
 }
 
-/** Confirms a stored token is still live on the server. */
 export async function fetchSession(token: string): Promise<Date> {
   const response = await api.get("/api/v1/admin/session", bearer(token));
   return adminSessionStatusEnvelopeSchema.parse(response.data).data.expiresAt;

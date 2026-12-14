@@ -43,8 +43,7 @@ export const profile = {
     "https://www.linkedin.com/in/cris-dyford-c-bonghanoy-4330a62a0",
 } as const;
 
-// Opens Gmail's compose window directly instead of handing off to the OS
-// default mail client (which is Outlook on most Windows machines).
+// Gmail compose, not Outlook.
 export function composeEmailHref(subject?: string, body?: string) {
   const params = new URLSearchParams({ view: "cm", fs: "1", to: profile.email });
   if (subject) params.set("su", subject);
@@ -54,7 +53,7 @@ export function composeEmailHref(subject?: string, body?: string) {
 
 export const emailHref = composeEmailHref();
 
-// Opens a WhatsApp chat instead of the OS dialer/SMS handler.
+// WhatsApp chat, not dialer.
 export const whatsappHref = `https://wa.me/${profile.phone.replace(/\D/g, "")}`;
 
 export const socials: SocialLink[] = [

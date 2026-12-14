@@ -1,4 +1,4 @@
-/** Literal class names so Tailwind generates them. */
+/** Literal classes for Tailwind. */
 const SM_COLUMNS: Record<number, string> = {
   1: "sm:grid-cols-1",
   2: "sm:grid-cols-2",

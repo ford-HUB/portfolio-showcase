@@ -66,10 +66,7 @@ const SECTION_COMPONENTS: Record<
   "earlier-work": EarlierWork,
 };
 
-/**
- * Press and move to drag; a click without movement still edits text. A press
- * inside a focused text field (to select text), a toolbar or a dialog never drags.
- */
+/** Ignores focused text and toolbars. */
 class HoldPointerSensor extends PointerSensor {
   static activators = [
     {
@@ -84,10 +81,7 @@ class HoldPointerSensor extends PointerSensor {
   ];
 }
 
-/**
- * Space and Enter start a keyboard drag only when the card or section itself
- * has focus; otherwise they would be swallowed while typing in a text field.
- */
+/** Avoids eating Space while typing. */
 class FocusedKeyboardSensor extends KeyboardSensor {
   static activators = [
     {
@@ -104,7 +98,7 @@ class FocusedKeyboardSensor extends KeyboardSensor {
 
 type DropFirst<T extends unknown[]> = T extends [unknown, ...infer Rest] ? Rest : never;
 
-/** Sections only swap with sections, and cards only with cards of their own section and group. */
+/** Same kind, section and group. */
 const sameKindCollision: CollisionDetection = (args) => {
   const active = args.active.data.current as DragData | undefined;
   return closestCenter({

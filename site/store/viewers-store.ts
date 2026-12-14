@@ -10,7 +10,7 @@ import type { ViewerSummary } from "@/validators/viewers-validator";
 type ViewersState = {
   summary: ViewerSummary | null;
   recorded: boolean;
-  /** Records this visit once per page load; later calls only refresh. */
+  /** Records once per page load. */
   record: () => Promise<void>;
   refresh: () => Promise<void>;
 };
@@ -26,7 +26,7 @@ export const useViewersStore = create<ViewersState>((set, get) => ({
     try {
       set({ summary: await recordView() });
     } catch {
-      // The counter is decoration: if the API is down, it stays hidden.
+      // Hidden when API is down.
     }
   },
 
@@ -35,7 +35,6 @@ export const useViewersStore = create<ViewersState>((set, get) => ({
     try {
       set({ summary: await fetchViewers() });
     } catch {
-      // Keep the last good summary.
     }
   },
 }));

@@ -11,7 +11,7 @@ const bearer = (token: string) => ({
   headers: { Authorization: `Bearer ${token}` },
 });
 
-/** The saved layout, or null when the page has never been saved. */
+/** Null until first saved. */
 export async function fetchPageLayout(
   slug: PageSlug,
 ): Promise<PageLayout | null> {

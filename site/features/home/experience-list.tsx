@@ -23,7 +23,7 @@ import type {
 
 import { SectionHeading } from "./section-heading";
 
-// Bullets are plain strings; **text** marks the parts to bold.
+// **text** renders bold.
 function renderEmphasis(text: string) {
   return text.split("**").map((part, index) =>
     index % 2 === 1 ? (
@@ -116,8 +116,7 @@ export function ExperienceList({ section }: { section: PageSection }) {
         <EditableText {...sectionField(section, "title")} placeholder="Title" />
       </SectionHeading>
       {editing ? (
-        // Expanded and button-free while editing: text inside an accordion
-        // trigger can't be edited, and every entry should be visible to drag.
+        // Accordion triggers block editing.
         <SortableItems
           section={section}
           className="flex flex-col gap-3"

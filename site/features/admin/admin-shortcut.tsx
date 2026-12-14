@@ -15,7 +15,7 @@ import { useAdminStore } from "@/store/admin-store";
 import { AdminPortal } from "./admin-portal";
 import { PasscodeForm } from "./passcode-form";
 
-/** Ctrl+Alt+R matched by physical key, because Option+R types "®" on a Mac. */
+/** Physical key; Option+R types ®. */
 const isShortcut = (event: KeyboardEvent) =>
   event.ctrlKey &&
   event.altKey &&
@@ -23,12 +23,11 @@ const isShortcut = (event: KeyboardEvent) =>
   !event.metaKey &&
   event.code === "KeyR";
 
-/** Inside a text field Ctrl+Alt is AltGr on many layouts, so the keys may be typing a character. */
+/** Ctrl+Alt is AltGr there. */
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
 
-/** The only way into admin: a passcode dialog behind Ctrl+Alt+R, on every page. */
 export function AdminShortcut() {
   const [open, setOpen] = useState(false);
   const initialized = useAdminStore((state) => state.initialized);

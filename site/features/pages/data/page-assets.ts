@@ -59,7 +59,7 @@ import taraBisitaLogo from "@/assets/tara-bisita-logo.png";
 import uclmCaresLogo from "@/assets/uclmcares-logo.png";
 import uispLogo from "@/assets/uisp-logo.png";
 
-/** Assets are bundled with the site, so documents refer to them by key. */
+/** Documents store asset keys. */
 export const screenshots: Record<string, StaticImageData> = {
   "cares-infra": caresShot,
   irisclick: irisClickShot,
@@ -123,7 +123,7 @@ export const icons: Record<string, LucideIcon> = {
   wrench: Wrench,
 };
 
-/** Full class strings so Tailwind generates them. */
+/** Literal classes for Tailwind. */
 export const accents: Record<string, string> = {
   neutral: "from-neutral-500/20 to-neutral-500/5",
   emerald: "from-emerald-500/20 to-emerald-500/5",
@@ -158,7 +158,7 @@ export const resolveIcon = (key: string | undefined): LucideIcon =>
 
 const MEDIA_PREFIX = "media:";
 
-/** An uploaded image is stored in the document as `media:<uuid>`. */
+/** Stored as media:<uuid>. */
 export const mediaKey = (id: string) => `${MEDIA_PREFIX}${id}`;
 
 export const mediaUrl = (key: string | undefined): string | null =>

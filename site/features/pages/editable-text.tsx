@@ -10,10 +10,7 @@ import { useEditor } from "./editor-context";
 
 const LIST_SEPARATOR = " · ";
 
-/**
- * The typed text, line breaks included. innerText would apply CSS
- * text-transform, so an uppercase heading would be saved in capitals.
- */
+/** innerText applies text-transform. */
 function readText(element: HTMLElement): string {
   let text = "";
   element.childNodes.forEach((node) => {
@@ -33,11 +30,11 @@ type EditableTextProps = {
   as?: ElementType;
   className?: string;
   placeholder?: string;
-  /** Keep line breaks (Shift+Enter or Enter) instead of committing on Enter. */
+  /** Enter adds line breaks. */
   multiline?: boolean;
-  /** Edits one entry of a list field; clearing it removes the entry. */
+  /** Edits one list entry. */
   listIndex?: number;
-  /** What visitors see; defaults to the raw text. */
+  /** Visitor view; defaults raw. */
   children?: ReactNode;
 };
 
@@ -105,8 +102,7 @@ export function EditableText({
 
   return (
     <Tag
-      // Remount on every committed change so React never reconciles the
-      // text nodes the browser rewrote while editing.
+      // Remount after each commit.
       key={text}
       contentEditable="plaintext-only"
       suppressContentEditableWarning

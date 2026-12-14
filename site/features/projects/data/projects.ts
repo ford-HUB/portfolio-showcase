@@ -42,27 +42,27 @@ export type ProjectLink = {
   variant: "primary" | "secondary";
 } & (
   | { href: string; locked?: never }
-  /** Shown instead of a link; the text is the hover message. */
+  /** Hover message; replaces link. */
   | { href?: never; locked: string }
 );
 
 export type Project = {
   slug: string;
   name: string;
-  /** What kind of system it is, in a client's words. */
+  /** System kind, client's words. */
   type: string;
   tagline: string;
   description: string;
   period: string;
-  /** The one proof point shown first; must be true today. */
+  /** Must be true today. */
   status: string;
-  /** Who built it, as the user describes it. */
+  /** User's own description. */
   role: string;
   highlights: string[];
   stack: string[];
   screenshot: StaticImageData | null;
   logo: StaticImageData | null;
-  /** Drawn mark for tiles with no screenshot or logo. */
+  /** Fallback when no screenshot. */
   illustration?: SvgComponent;
   icon: SvgComponent;
   accent: string;
@@ -80,9 +80,9 @@ export type EarlierProject = {
   illustration?: SvgComponent;
   icon: SvgComponent;
   accent: string;
-  /** How the work came about, shown before the stack. */
+  /** Shown before the stack. */
   origin?: "Freelance";
-  /** Fills the home gallery after the main projects. */
+  /** Also shown on home. */
   inGallery: boolean;
 };
 
