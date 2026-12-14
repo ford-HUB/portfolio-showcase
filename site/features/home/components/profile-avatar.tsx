@@ -46,7 +46,8 @@ function drawCover(
   ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
 }
 
-function buildParticles(img: HTMLImageElement): Particle[] {
+/** Null when the image can't be read back (a cross-origin photo served without CORS). */
+function buildParticles(img: HTMLImageElement): Particle[] | null {
   const sampler = document.createElement("canvas");
   sampler.width = BOX;
   sampler.height = BOX;
@@ -54,7 +55,12 @@ function buildParticles(img: HTMLImageElement): Particle[] {
   if (!ctx) return [];
 
   drawCover(ctx, img, BOX);
-  const { data } = ctx.getImageData(0, 0, BOX, BOX);
+  let data: Uint8ClampedArray;
+  try {
+    data = ctx.getImageData(0, 0, BOX, BOX).data;
+  } catch {
+    return null;
+  }
   const particles: Particle[] = [];
 
   for (let y = 0; y < BOX; y += STEP) {
@@ -106,10 +112,18 @@ function buildParticles(img: HTMLImageElement): Particle[] {
   return particles;
 }
 
-export function ProfileAvatar({ className }: { className?: string }) {
+/** `src` is an uploaded photo's URL; without it the shipped portrait is shown. */
+export function ProfileAvatar({
+  src,
+  className,
+}: {
+  src?: string | null;
+  className?: string;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const particlesRef = useRef<Particle[]>([]);
+  const plainRef = useRef<HTMLImageElement | null>(null);
   const progressRef = useRef(0);
   const targetRef = useRef(0);
   const frameRef = useRef<number | null>(null);
@@ -125,6 +139,10 @@ export function ProfileAvatar({ className }: { className?: string }) {
     const dpr = canvas.width / BOX;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, BOX, BOX);
+    if (plainRef.current) {
+      drawCover(ctx, plainRef.current, BOX);
+      return;
+    }
 
     const progress = progressRef.current;
     const span = 1 - STAGGER;
@@ -195,7 +213,9 @@ export function ProfileAvatar({ className }: { className?: string }) {
   const sample = useCallback(() => {
     const img = imageRef.current;
     if (!img?.complete || img.naturalWidth === 0) return;
-    particlesRef.current = buildParticles(img);
+    const particles = buildParticles(img);
+    particlesRef.current = particles ?? [];
+    plainRef.current = particles ? null : img;
     render();
   }, [render]);
 
@@ -236,14 +256,15 @@ export function ProfileAvatar({ className }: { className?: string }) {
     >
       {/* The real photo sits underneath and takes over once the cells settle. */}
       <Image
-        src={formalProfile}
+        {...(src
+          ? { src, unoptimized: true, crossOrigin: "anonymous" as const }
+          : { src: formalProfile, placeholder: "blur" as const })}
         alt="Cris Dyford C. Bonghanoy"
         ref={imageRef}
         onLoad={sample}
         fill
         sizes="112px"
         priority
-        placeholder="blur"
         className={cn(
           "object-cover transition-opacity ease-out",
           revealed

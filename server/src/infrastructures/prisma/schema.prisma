@@ -53,3 +53,13 @@ model PageLayout {
 
   @@map("page_layouts")
 }
+
+/// An image the admin uploaded from the page editor (e.g. the profile photo).
+model MediaAsset {
+  id          String   @id @default(uuid()) @db.Uuid
+  contentType String   @map("content_type") @db.VarChar(32)
+  bytes       Bytes
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("media_assets")
+}
