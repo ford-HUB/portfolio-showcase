@@ -9,3 +9,16 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+/// One row per distinct visitor of the portfolio site.
+model Viewer {
+  id          Int      @id @default(autoincrement())
+  /// HMAC-SHA256 of IP + user agent. The raw values are never stored.
+  fingerprint String   @unique @db.Char(64)
+  visits      Int      @default(1)
+  firstSeenAt DateTime @default(now()) @map("first_seen_at")
+  lastSeenAt  DateTime @updatedAt @map("last_seen_at")
+
+  @@index([lastSeenAt(sort: Desc)])
+  @@map("viewers")
+}
