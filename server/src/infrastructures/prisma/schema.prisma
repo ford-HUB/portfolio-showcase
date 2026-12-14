@@ -10,10 +10,9 @@ datasource db {
   provider = "postgresql"
 }
 
-/// One row per distinct visitor of the portfolio site.
 model Viewer {
   id          Int      @id @default(autoincrement())
-  /// HMAC-SHA256 of IP + user agent. The raw values are never stored.
+  /// HMAC of IP and agent
   fingerprint String   @unique @db.Char(64)
   visits      Int      @default(1)
   firstSeenAt DateTime @default(now()) @map("first_seen_at")
@@ -23,7 +22,7 @@ model Viewer {
   @@map("viewers")
 }
 
-/// The single admin passcode that unlocks /whoami. Only a scrypt hash is stored.
+/// Single row, scrypt hash only
 model AdminPasscode {
   id        Int      @id @default(1)
   salt      String   @db.Char(32)
@@ -33,7 +32,7 @@ model AdminPasscode {
   @@map("admin_passcodes")
 }
 
-/// A signed-in admin browser. The bearer token itself is never stored, only its SHA-256.
+/// Stores token SHA-256 only
 model AdminSession {
   id        Int      @id @default(autoincrement())
   tokenHash String   @unique @map("token_hash") @db.Char(64)
@@ -44,17 +43,15 @@ model AdminSession {
   @@map("admin_sessions")
 }
 
-/// The editable layout of one site page (sections, their order, columns, text and cards).
 model PageLayout {
   slug      String   @id @db.VarChar(32)
-  /// Shape is validated by PageDocumentDto before every write.
+  /// Validated by PageDocumentDto
   document  Json
   updatedAt DateTime @updatedAt @map("updated_at")
 
   @@map("page_layouts")
 }
 
-/// An image the admin uploaded from the page editor (e.g. the profile photo).
 model MediaAsset {
   id          String   @id @default(uuid()) @db.Uuid
   contentType String   @map("content_type") @db.VarChar(32)

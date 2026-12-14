@@ -6,7 +6,7 @@ import { MediaSiteService } from '../services/media-site-service';
 export class MediaSiteController {
   constructor(private readonly media: MediaSiteService) {}
 
-  /** Uploads are never changed in place (a replacement gets a new id), so they cache forever. */
+  /** Ids are immutable; cache forever. */
   @Get(':id')
   @Header('Cache-Control', 'public, max-age=31536000, immutable')
   @Header('X-Content-Type-Options', 'nosniff')

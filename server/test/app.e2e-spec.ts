@@ -5,7 +5,7 @@ import { App } from 'supertest/types';
 import { AppModule } from './../src/app-module';
 import { configureApp } from './../src/shared/utils/configure-app';
 
-// Boots the real app, so it needs DATABASE_URL and VIEWER_HASH_SALT in server/.env.
+// Needs server/.env values.
 describe('Health (e2e)', () => {
   let app: INestApplication<App>;
 

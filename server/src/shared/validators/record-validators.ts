@@ -8,7 +8,7 @@ const MAX_KEYS = 30;
 
 interface RecordLimits {
   maxText: number;
-  /** When set, a value may also be an array of strings up to this length. */
+  /** Allows string arrays too. */
   maxList?: number;
 }
 

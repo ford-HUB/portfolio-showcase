@@ -22,7 +22,7 @@ export class ViewersSiteService {
     this.salt = config.getOrThrow<string>('VIEWER_HASH_SALT');
   }
 
-  /** Counts this visitor once per IP + browser, then returns the summary. */
+  /** Once per IP + browser. */
   async record(client: ClientInfo): Promise<ViewerSummaryDto> {
     const { ip, userAgent } = client;
     if (ip && userAgent && !AUTOMATED_AGENT.test(userAgent)) {

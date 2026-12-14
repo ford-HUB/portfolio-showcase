@@ -5,5 +5,5 @@ export const MEDIA_CONTENT_TYPES = [
 ] as const;
 export type MediaContentType = (typeof MEDIA_CONTENT_TYPES)[number];
 
-/** The editor resizes photos in the browser, so a real upload is far below this. */
+/** Browser resizes before upload. */
 export const MAX_MEDIA_BYTES = 600 * 1024;

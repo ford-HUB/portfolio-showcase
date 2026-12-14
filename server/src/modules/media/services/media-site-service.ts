@@ -31,7 +31,7 @@ export class MediaSiteService {
     if (bytes.length === 0 || bytes.length > MAX_MEDIA_BYTES) {
       throw new BadRequestException('Image must be under 600 KB');
     }
-    // The declared type is what the file is served as, so it must match the bytes.
+    // Bytes must match type.
     if (!SIGNATURES[contentType](bytes)) {
       throw new BadRequestException(`File is not a valid ${contentType}`);
     }

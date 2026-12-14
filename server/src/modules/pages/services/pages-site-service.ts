@@ -10,7 +10,7 @@ import { PagesRepository } from '../repositories/pages-repository';
 export class PagesSiteService {
   constructor(private readonly pages: PagesRepository) {}
 
-  /** Null when the page has never been saved and the site uses its defaults. */
+  /** Null until first saved. */
   async find(slug: PageSlug): Promise<PageLayoutDto | null> {
     const layout = await this.pages.findBySlug(slug);
     return layout ? toDto(PageLayoutDto, layout) : null;

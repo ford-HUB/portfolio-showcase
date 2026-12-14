@@ -20,5 +20,5 @@ export const MAX_LINKS_PER_ITEM = 6;
 export const MAX_TEXT_LENGTH = 5000;
 export const MAX_LIST_LENGTH = 50;
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{0,63}$/;
-/** Relative paths, in-page anchors and http(s) only: never javascript: or data:. */
+/** Blocks javascript: and data: URLs. */
 export const HREF_PATTERN = /^(?:$|\/(?!\/)|#|https?:\/\/)/i;

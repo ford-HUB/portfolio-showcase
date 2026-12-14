@@ -27,7 +27,7 @@ export const hashSessionToken = (token: string) =>
 @Injectable()
 export class AdminSiteService {
   private readonly logger = new Logger(AdminSiteService.name);
-  /** Per-IP failure counts. In memory on purpose: a restart only resets the lockout. */
+  /** In-memory per-IP lockout counts. */
   private readonly failures = new Map<string, FailedAttempts>();
 
   constructor(private readonly admin: AdminRepository) {}

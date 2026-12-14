@@ -1,7 +1,7 @@
 import { Expose, Type } from 'class-transformer';
 
 export class RecentViewerDto {
-  /** Seeds the visitor's generated avatar; derived from the fingerprint, not the IP. */
+  /** Avatar seed from fingerprint. */
   @Expose()
   seed!: string;
 }

@@ -22,13 +22,12 @@ export function corsOrigins(): string[] {
 }
 
 export function configureApp(app: INestApplication) {
-  // Behind a host's load balancer, req.ip must come from X-Forwarded-For or every
-  // visitor shares the proxy's address.
+  // Real client IP behind proxy.
   (app as NestExpressApplication).set(
     'trust proxy',
     Number(process.env.TRUST_PROXY_HOPS ?? 1),
   );
-  // Page layout documents run to tens of KB; express's 100 KB default is too tight.
+  // Layout documents exceed 100 KB.
   (app as NestExpressApplication).useBodyParser('json', { limit: '1mb' });
   app.setGlobalPrefix('api');
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });

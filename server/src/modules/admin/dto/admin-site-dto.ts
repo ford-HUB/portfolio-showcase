@@ -14,7 +14,7 @@ export class AdminSessionStatusDto {
 }
 
 export class AdminSessionDto extends AdminSessionStatusDto {
-  /** Sent once at sign-in; only its SHA-256 is kept on the server. */
+  /** Only its hash is stored. */
   @Expose()
   token!: string;
 }

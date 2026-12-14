@@ -41,7 +41,7 @@ export class PageLinkDto {
   @MaxLength(40)
   label!: string;
 
-  /** Empty means "locked": the site shows a request-access link instead. */
+  /** Empty means locked. */
   @IsString()
   @MaxLength(500)
   @Matches(HREF_PATTERN, {
@@ -126,7 +126,7 @@ export class PageLayoutDto {
   @Expose()
   slug!: PageSlug;
 
-  /** Returned as stored; it was validated as a PageDocumentDto when written. */
+  /** Validated on write. */
   @Expose()
   document!: object;
 
