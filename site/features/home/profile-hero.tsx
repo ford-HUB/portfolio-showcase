@@ -98,7 +98,7 @@ export function ProfileHero({ section }: { section: PageSection }) {
         return (
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <ViewerBadge className="sm:hidden" />
+            <ViewerBadge divider className="sm:hidden" />
           </div>
         );
       default: {

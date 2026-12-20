@@ -10,6 +10,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { hasStoredAdminSession } from "@/store/admin-store";
 import { useViewersStore } from "@/store/viewers-store";
@@ -51,7 +52,13 @@ export function ViewerCounter() {
 }
 
 /** Inline badge; counter owns fetching. */
-export function ViewerBadge({ className }: { className?: string }) {
+export function ViewerBadge({
+  className,
+  divider = false,
+}: {
+  className?: string;
+  divider?: boolean;
+}) {
   const summary = useViewersStore((state) => state.summary);
 
   if (!summary || summary.total === 0) return null;
@@ -70,6 +77,9 @@ export function ViewerBadge({ className }: { className?: string }) {
         className,
       )}
     >
+      {divider ? (
+        <Separator orientation="vertical" className="mr-0.5 h-4 self-center" />
+      ) : null}
       <AvatarGroup>
         {summary.recent.map((viewer) => (
           <Avatar
