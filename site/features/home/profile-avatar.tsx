@@ -236,13 +236,21 @@ export function ProfileAvatar({
       type="button"
       aria-label={revealed ? "Show the halftone portrait" : "Show the photo"}
       aria-pressed={revealed}
-      onMouseEnter={() => setRevealed(true)}
-      onMouseLeave={() => setRevealed(false)}
-      onFocus={() => setRevealed(true)}
+      // Hover is mouse-only; touch taps.
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setRevealed(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setRevealed(false);
+      }}
+      // Keyboard focus only, not taps.
+      onFocus={(event) => {
+        if (event.currentTarget.matches(":focus-visible")) setRevealed(true);
+      }}
       onBlur={() => setRevealed(false)}
       onClick={() => setRevealed((value) => !value)}
       className={cn(
-        "group relative size-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-background",
+        "group relative size-28 shrink-0 touch-manipulation overflow-hidden rounded-2xl border border-border bg-background [-webkit-tap-highlight-color:transparent]",
         "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
