@@ -1,15 +1,16 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../infrastructures/prisma/prisma-service';
+import { DeviceInfo } from '../../../shared/utils/parse-user-agent';
 
 @Injectable()
 export class ViewersRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async recordVisit(fingerprint: string): Promise<void> {
+  async recordVisit(fingerprint: string, device: DeviceInfo): Promise<void> {
     await this.prisma.viewer.upsert({
       where: { fingerprint },
-      create: { fingerprint },
-      update: { visits: { increment: 1 } },
+      create: { fingerprint, ...device },
+      update: { visits: { increment: 1 }, ...device },
       select: { id: true },
     });
   }

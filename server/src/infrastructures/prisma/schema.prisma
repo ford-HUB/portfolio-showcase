@@ -15,6 +15,10 @@ model Viewer {
   /// HMAC of IP and agent
   fingerprint String   @unique @db.Char(64)
   visits      Int      @default(1)
+  userAgent   String?  @map("user_agent") @db.VarChar(512)
+  browser     String?  @db.VarChar(32)
+  os          String?  @db.VarChar(32)
+  deviceType  String?  @map("device_type") @db.VarChar(16)
   firstSeenAt DateTime @default(now()) @map("first_seen_at")
   lastSeenAt  DateTime @updatedAt @map("last_seen_at")
 

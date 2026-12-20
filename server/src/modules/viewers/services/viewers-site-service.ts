@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHmac } from 'node:crypto';
 import { ClientInfo } from '../../../shared/types/client-info';
+import { parseUserAgent } from '../../../shared/utils/parse-user-agent';
 import { toDto } from '../../../shared/utils/to-dto';
 import { ViewerSummaryDto } from '../dto/viewers-site-dto';
 import { ViewersRepository } from '../repositories/viewers-repository';
@@ -26,7 +27,10 @@ export class ViewersSiteService {
   async record(client: ClientInfo): Promise<ViewerSummaryDto> {
     const { ip, userAgent } = client;
     if (ip && userAgent && !AUTOMATED_AGENT.test(userAgent)) {
-      await this.viewers.recordVisit(this.fingerprint(ip, userAgent));
+      await this.viewers.recordVisit(
+        this.fingerprint(ip, userAgent),
+        parseUserAgent(userAgent),
+      );
     }
     return this.summary();
   }

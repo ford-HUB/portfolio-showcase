@@ -33,6 +33,18 @@ describe('ViewersSiteService', () => {
     expect(fingerprint).not.toContain('203.0.113.7');
   });
 
+  it('stores the browser, OS and device type with the visit', async () => {
+    const { service, repository } = setup();
+    await service.record({ ip: '203.0.113.7', userAgent: BROWSER });
+
+    expect(repository.recordVisit).toHaveBeenCalledWith(expect.any(String), {
+      userAgent: BROWSER,
+      browser: 'Chrome',
+      os: 'Windows',
+      deviceType: 'desktop',
+    });
+  });
+
   it('gives the same IP + browser the same fingerprint, and a different browser a new one', async () => {
     const { service, repository } = setup();
     await service.record({ ip: '203.0.113.7', userAgent: BROWSER });
