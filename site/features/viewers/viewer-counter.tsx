@@ -10,6 +10,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { cn } from "@/lib/utils";
 import { hasStoredAdminSession } from "@/store/admin-store";
 import { useViewersStore } from "@/store/viewers-store";
 
@@ -24,7 +25,6 @@ const avatarUrl = (seed: string) =>
   `https://api.dicebear.com/11.x/lorelei/svg?seed=${encodeURIComponent(seed)}`;
 
 export function ViewerCounter() {
-  const summary = useViewersStore((state) => state.summary);
   const record = useViewersStore((state) => state.record);
   const refresh = useViewersStore((state) => state.refresh);
 
@@ -45,6 +45,15 @@ export function ViewerCounter() {
     };
   }, [record, refresh]);
 
+  return (
+    <ViewerBadge className="fixed right-4 bottom-4 z-40 bg-background/85 py-1 pr-3 pl-1 backdrop-blur slide-in-from-bottom-2 max-sm:hidden" />
+  );
+}
+
+/** Inline badge; counter owns fetching. */
+export function ViewerBadge({ className }: { className?: string }) {
+  const summary = useViewersStore((state) => state.summary);
+
   if (!summary || summary.total === 0) return null;
 
   const others = summary.total - summary.recent.length;
@@ -56,7 +65,10 @@ export function ViewerCounter() {
     <div
       role="status"
       aria-label={label}
-      className="fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-background/85 py-1 pr-3 pl-1 backdrop-blur animate-in fade-in-0 slide-in-from-bottom-2 duration-300"
+      className={cn(
+        "flex items-center gap-2 rounded-full animate-in fade-in-0 duration-300",
+        className,
+      )}
     >
       <AvatarGroup>
         {summary.recent.map((viewer) => (

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { ThemeToggle } from "@/components/common/theme-toggle";
 import { profile } from "@/features/home/data/profile";
+import { ViewerBadge } from "@/features/viewers/viewer-counter";
 import { EditableText } from "@/features/pages/editable-text";
 import { sectionField } from "@/features/pages/lib/document-ops";
 import type { PageSection } from "@/validators/page-validator";
@@ -18,7 +19,10 @@ export function ProjectsHeader({ section }: { section: PageSection }) {
           <ArrowLeft className="size-3" />
           {profile.shortName}
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <ViewerBadge className="sm:hidden" />
+          <ThemeToggle />
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <EditableText

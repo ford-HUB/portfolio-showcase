@@ -14,6 +14,8 @@ import type {
   PageSection,
 } from "@/validators/page-validator";
 
+import { ViewerBadge } from "@/features/viewers/viewer-counter";
+
 import { HeroPhoto } from "./hero-photo";
 import { SocialLink } from "./social-links";
 import { HeroSpacer } from "./hero-spacer";
@@ -93,7 +95,12 @@ export function ProfileHero({ section }: { section: PageSection }) {
       case "spacer":
         return <HeroSpacer />;
       case "theme":
-        return <ThemeToggle />;
+        return (
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <ViewerBadge className="sm:hidden" />
+          </div>
+        );
       default: {
         const social = socialById.get(item.id);
         return social ? <SocialLink social={social} /> : null;
@@ -130,8 +137,14 @@ export function ProfileHero({ section }: { section: PageSection }) {
           sectionId={section.id}
           group="actions"
           items={zone("actions")}
-          className="flex flex-wrap items-center gap-2"
-          partClassName={(item) => (item.id === "spacer" ? "flex-1" : undefined)}
+          className="flex flex-wrap items-center gap-x-1.5 gap-y-2 sm:gap-2"
+          partClassName={(item) =>
+            item.id === "spacer"
+              ? "flex-1"
+              : item.id === "theme"
+                ? "max-sm:basis-full"
+                : undefined
+          }
           renderPart={renderPart}
         />
       </TooltipProvider>
