@@ -137,12 +137,13 @@ export function ProfileHero({ section }: { section: PageSection }) {
           sectionId={section.id}
           group="actions"
           items={zone("actions")}
-          className="flex flex-wrap items-center gap-x-1.5 gap-y-2 sm:gap-2"
+          // Under 375px socials wrap together.
+          className="flex flex-wrap items-center gap-x-1.5 gap-y-2 max-[375px]:gap-y-1 sm:gap-2"
           partClassName={(item) =>
             item.id === "spacer"
-              ? "flex-1"
+              ? "flex-1 max-[375px]:basis-full"
               : item.id === "theme"
-                ? "max-sm:basis-full"
+                ? "max-sm:basis-full max-[375px]:mt-1"
                 : undefined
           }
           renderPart={renderPart}
