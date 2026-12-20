@@ -45,8 +45,9 @@ export function ViewerCounter() {
     };
   }, [record, refresh]);
 
+  // Mobile inline; tablet top; desktop floats.
   return (
-    <ViewerBadge className="fixed right-4 bottom-4 z-40 bg-background/85 py-1 pr-3 pl-1 backdrop-blur slide-in-from-bottom-2 max-sm:hidden" />
+    <ViewerBadge className="absolute top-4 right-4 z-40 bg-background/85 py-1 pr-3 pl-1 backdrop-blur slide-in-from-top-2 max-sm:hidden min-[1100px]:fixed min-[1100px]:top-auto min-[1100px]:bottom-4 min-[1100px]:slide-in-from-bottom-2" />
   );
 }
 
